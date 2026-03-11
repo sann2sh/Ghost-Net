@@ -1,0 +1,9 @@
+dataset/
+ghost_env/
+paper/
+convert_and_crop_ieee_wav.py
+split_3second_multiple.py
+convert_vehicle_wav.py
+crop_2_seconds.py
+split_ab.py
+__pycache__/
