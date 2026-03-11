@@ -149,6 +149,22 @@ def plot_test_metrics(acc: float, prec: float, rec: float, f1: float, loss: floa
     plt.close()
 
 
+def next_output_index(output_dir: Path) -> int:
+    """Return next index for files like test_metrics_1.png, test_metrics_2.png, ..."""
+    max_idx = 0
+    for p in output_dir.glob("*_*.png"):
+        parts = p.stem.rsplit("_", 1)
+        if len(parts) == 2 and parts[1].isdigit():
+            max_idx = max(max_idx, int(parts[1]))
+
+    for p in output_dir.glob("*_*.txt"):
+        parts = p.stem.rsplit("_", 1)
+        if len(parts) == 2 and parts[1].isdigit():
+            max_idx = max(max_idx, int(parts[1]))
+
+    return max_idx + 1
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Test cnn1 model on MFCC test CSV")
     parser.add_argument("--dataset-root", default="dataset")
@@ -210,7 +226,8 @@ def main() -> None:
     print(f"Recall   : {rec:.4f}")
     print(f"F1-score : {f1:.4f}")
 
-    metrics_path = output_dir / "test_metrics.txt"
+    run_idx = next_output_index(output_dir)
+    metrics_path = output_dir / f"test_metrics_{run_idx}.txt"
     with metrics_path.open("w", encoding="utf-8") as f:
         f.write("Test metrics\n")
         f.write(f"Loss     : {test_loss:.6f}\n")
@@ -219,9 +236,9 @@ def main() -> None:
         f.write(f"Recall   : {rec:.6f}\n")
         f.write(f"F1-score : {f1:.6f}\n")
 
-    cm_path = output_dir / "test_confusion_matrix.png"
+    cm_path = output_dir / f"test_confusion_matrix_{run_idx}.png"
     plot_confusion_matrix(y_true, y_pred, class_names, cm_path)
-    metrics_plot_path = output_dir / "test_metrics.png"
+    metrics_plot_path = output_dir / f"test_metrics_{run_idx}.png"
     plot_test_metrics(acc, prec, rec, f1, test_loss, metrics_plot_path)
     print(f"Saved: {metrics_path}")
     print(f"Saved: {cm_path}")
