@@ -1,0 +1,20 @@
+{
+  "remarks": "Metadata for converting cnn1 PyTorch checkpoint to ESP32-friendly TFLite.",
+  "class_names": [
+    "Silence",
+    "axechop",
+    "chainsaw",
+    "chirpingbirds",
+    "gunshot",
+    "handsaw",
+    "helicopter",
+    "insects",
+    "rain",
+    "thunderstorm",
+    "vehicleengine",
+    "wind"
+  ],
+  "target_frames": 87,
+  "n_mfcc": 40,
+  "source_checkpoint": "model\\output_cnn1\\best_cnn1.pt"
+}
