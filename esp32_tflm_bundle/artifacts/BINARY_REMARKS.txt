@@ -1,0 +1,4 @@
+REMARKS: Binary files cannot contain a text remarks line, so this file provides remarks for binary artifacts.
+
+cnn1_int8.tflite : Full-int8 TensorFlow Lite model for ESP32 TFLite Micro runtime.
+pytorch_weights.npz : Intermediate exported weights from PyTorch checkpoint used during conversion.

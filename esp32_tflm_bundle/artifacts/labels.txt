@@ -1,0 +1,13 @@
+# REMARKS: Class labels aligned with output logits index order.
+Silence
+axechop
+chainsaw
+chirpingbirds
+gunshot
+handsaw
+helicopter
+insects
+rain
+thunderstorm
+vehicleengine
+wind
