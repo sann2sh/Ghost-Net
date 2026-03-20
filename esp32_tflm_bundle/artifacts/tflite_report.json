@@ -1,0 +1,26 @@
+{
+  "remarks": "Full-int8 TFLite model intended for ESP32 TensorFlow Lite Micro deployment.",
+  "tflite_model": "esp32_tflm_bundle\\artifacts\\cnn1_int8.tflite",
+  "labels": "esp32_tflm_bundle\\artifacts\\labels.txt",
+  "accuracy": 0.746309963099631,
+  "source_meta": {
+    "remarks": "Metadata for converting cnn1 PyTorch checkpoint to ESP32-friendly TFLite.",
+    "class_names": [
+      "Silence",
+      "axechop",
+      "chainsaw",
+      "chirpingbirds",
+      "gunshot",
+      "handsaw",
+      "helicopter",
+      "insects",
+      "rain",
+      "thunderstorm",
+      "vehicleengine",
+      "wind"
+    ],
+    "target_frames": 87,
+    "n_mfcc": 40,
+    "source_checkpoint": "model\\output_cnn1\\best_cnn1.pt"
+  }
+}

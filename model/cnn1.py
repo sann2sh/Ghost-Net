@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Lightweight CNN training for MFCC features listed in CSV manifests.
+(not standard, idk k ho yo)
+
 
 Expected CSV columns:
 - file_name (example: mfcc/class_folder/clip.wav)
@@ -273,6 +275,18 @@ def plot_confusion_matrix(
 	plt.close()
 
 
+def next_checkpoint_path(out_dir: Path) -> Path:
+	"""Return next checkpoint name like best_cnn1_1.pt, best_cnn1_2.pt, ..."""
+	max_idx = 0
+	for p in out_dir.glob("best_cnn1_*.pt"):
+		stem = p.stem
+		parts = stem.split("_")
+		if len(parts) >= 3 and parts[-1].isdigit():
+			max_idx = max(max_idx, int(parts[-1]))
+
+	return out_dir / f"best_cnn1_{max_idx + 1}.pt"
+
+
 def parse_args() -> argparse.Namespace:
 	parser = argparse.ArgumentParser(description="Train a lightweight CNN on MFCC .npy files")
 	parser.add_argument("--dataset-root", default="dataset", help="Dataset root that contains mfcc/ and CSV files")
@@ -347,7 +361,7 @@ def main() -> None:
 	}
 
 	best_f1 = -1.0
-	best_path = out_dir / "best_cnn1.pt"
+	best_path = next_checkpoint_path(out_dir)
 
 	for epoch in range(1, args.epochs + 1):
 		train_m = run_epoch(model, train_loader, criterion, device, optimizer)
