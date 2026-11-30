@@ -1,0 +1,21 @@
+# Ghost-Net Python Dependencies
+# Audio & Signal Processing
+numpy>=1.24.0
+scipy>=1.10.0
+librosa>=0.10.0
+soundfile>=0.12.0
+audiomentations>=0.35.0
+
+# Machine Learning & Edge Quantization
+torch>=2.1.0
+tensorflow>=2.15.0
+scikit-learn>=1.3.0
+
+# Evaluation & Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Real-Time Inference & Alert Dashboard
+flask>=3.0.0
+werkzeug>=3.0.0
+

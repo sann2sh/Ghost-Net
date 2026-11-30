@@ -15,11 +15,11 @@
 int32_t rawBuffer[BUFFER_LEN];  // 32-bit buffer for raw samples
 int16_t sBuffer[BUFFER_LEN];    // 16-bit conversion buffer
 
-// WiFi credentials
+// WiFi credentials (replace with your local network credentials)
 const char* ssid = "YOUR_WIFI_SSID";
 const char* password = "YOUR_WIFI_PASSWORD";
 
-// Server details
+// Server details (replace with your local Flask server IP)
 const char* serverHost = "192.168.1.100";
 const int serverPort = 5000;
 const char* serverPath = "/upload";
